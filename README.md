@@ -85,6 +85,14 @@ gdbus call --session -d io.github.jeffshee.HanabiRenderer \
 
 **Nothing at all after installing Hanabi.** Log out and back in, then run `gnome-extensions info hanabi-extension@jeffshee.github.io`. It should show `State: ACTIVE`.
 
+**The top bar and dock disappear after the laptop wakes from sleep.** They come back when you press the Super key, then vanish again as soon as you open an app. Waking up makes GNOME re-detect the screens, Hanabi restarts its video player, and that can leave the shell treating the wallpaper as a fullscreen window. Install the resume fix, which restarts Hanabi cleanly about 5 seconds after every wake-up:
+
+```bash
+./install-resume-fix.sh            # remove later with: ./install-resume-fix.sh --remove
+```
+
+If it happens anyway, run `~/.local/share/ubuntu-rotate/hanabi-restart.sh` to fix it on the spot. Each restart is logged in `journalctl --user -u ubuntu-rotate-resume.service`.
+
 ## Build it yourself (other resolutions, your own colours)
 
 You need Python with pycairo and GStreamer's VP9 encoder:

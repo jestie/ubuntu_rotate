@@ -1,0 +1,12 @@
+[Unit]
+Description=Restart the Hanabi live wallpaper after waking from sleep
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/share/ubuntu-rotate/hanabi-resume-watch.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
